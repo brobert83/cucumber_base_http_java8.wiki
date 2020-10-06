@@ -1,4 +1,4 @@
-### Customize the ObjectMapper and baseUrl
+# Customize the ObjectMapper and baseUrl
 
 The code below shows:
 - how to tell the library what the base part of the url used to make the calls is
@@ -42,7 +42,9 @@ public class StepsBase {
 }
 ```
 
-#### The *cucumberHttpContext* bean is used to pass state in between steps
+# Access the *cucumberHttpContext* bean 
+
+This bean is used to pass state in between steps.
 
 In case you want to perform additional assertions on the http response or tune the request, you can inject the CucumberHttpContext bean in your step definition class
 
@@ -68,30 +70,32 @@ public class MySteps {
 }
 ```
 
-#### Access the *cucumberHttpContext* bean 
+# Alter how the http call is performed
 
-This bean is used to pass state in between steps.
+The *unirestHttpHandlers* bean holds the request handlers.
 
-In case you want to perform additional assertions on the http response or tune the request, you can inject the CucumberHttpContext bean in your step definition class
+In case you want to change how the http call is made for a particular method type, inject the *unirestHttpHandlers* bean and replace the entries you want.
 
-For example:
+A way of doing that (a little hacky) is to declare a dummy bean in your spring config, inject it via parameter, and modify it there.
+
+_Note_: The underlying library used to make the calls is Unirest and the current implementation does not allow for generic response types, so you will need to use it.
+
+Like so: 
 ```java
-public class MySteps {
     
-    @Autowired CucumberHttpContext cucumberHttpContext;
+    @Configuration
+    public static class SpringTestConfig {
 
-    @Given("^some custom setup$")
-    public void someSetup(){
-        //..
-        cucumberHttpContext.getRequestHeaders().put("john","smith");
-        //...
-    }
+        @Bean
+        boolean customPostHandler(Map<String, HttpRequestHandler<HttpResponse<String>>> unirestHttpHandlers){
 
-    @Given("^some custom check$")
-    public void someCheck(){
-        //..
-        assertThat(cucumberHttpContext.getHttpResponse().getBody()).contains("apples");
-        //...
-    }
+            unirestHttpHandlers.put("post", context -> {
+                
+                // do your customization here
+                return null;
+            });
+
+            return true;
+        }
 }
 ```
