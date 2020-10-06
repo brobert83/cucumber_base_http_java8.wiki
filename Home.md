@@ -4,6 +4,12 @@ This library aims to provide a bundle of Cucumber predefined steps to perform HT
 
 There is a small test project demonstrating how to use this library here https://github.com/brobert83/cucumber_base_http_java8_springboot_test
 
+## Contents
+- [Setup](setup)
+- [Examples](examples)
+- [Interoperability](Interoperability)
+- [Roadmap](roadmap)
+
 ## Steps provided
 ```java
 @Given("^a '(.*)' request$")
@@ -18,15 +24,3 @@ There is a small test project demonstrating how to use this library here https:/
 @Then("^the response body matches '(.*)'$")
 @Then("^the response has header '(.*)'='(.*)'$")
 ```
-
-## Contents
-- [Setup](setup)
-- [Examples](examples)
-- [Interoperability](Interoperability)
-- [Roadmap](roadmap)
-
-# General considerations
-
-- This main intention for this library is to be used in conjunction with Spring/Springboot
-- The mechanism used to create interoperability is Spring beans wiring
-- Currently only json response body is supported, anything else and the body assert will fail
