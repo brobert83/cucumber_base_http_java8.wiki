@@ -1,3 +1,5 @@
+### Customize the ObjectMapper and baseUrl
+
 The code below shows:
 - how to tell the library what the base part of the url used to make the calls is
 - how the ObjectMapper used to perform assertions can be changed
@@ -37,5 +39,59 @@ public class StepsBase {
 
     }
 
+}
+```
+
+#### The *cucumberHttpContext* bean is used to pass state in between steps
+
+In case you want to perform additional assertions on the http response or tune the request, you can inject the CucumberHttpContext bean in your step definition class
+
+For example:
+```java
+public class MySteps {
+    
+    @Autowired CucumberHttpContext cucumberHttpContext;
+
+    @Given("^some custom setup$")
+    public void someSetup(){
+        //..
+        cucumberHttpContext.getRequestHeaders().put("john","smith");
+        //...
+    }
+
+    @Given("^some custom check$")
+    public void someCheck(){
+        //..
+        assertThat(cucumberHttpContext.getHttpResponse().getBody()).contains("apples");
+        //...
+    }
+}
+```
+
+#### Access the *cucumberHttpContext* bean 
+
+This bean is used to pass state in between steps.
+
+In case you want to perform additional assertions on the http response or tune the request, you can inject the CucumberHttpContext bean in your step definition class
+
+For example:
+```java
+public class MySteps {
+    
+    @Autowired CucumberHttpContext cucumberHttpContext;
+
+    @Given("^some custom setup$")
+    public void someSetup(){
+        //..
+        cucumberHttpContext.getRequestHeaders().put("john","smith");
+        //...
+    }
+
+    @Given("^some custom check$")
+    public void someCheck(){
+        //..
+        assertThat(cucumberHttpContext.getHttpResponse().getBody()).contains("apples");
+        //...
+    }
 }
 ```
