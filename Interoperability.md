@@ -36,7 +36,20 @@ public class StepsBase {
         Supplier<String> baseUrl(@LocalServerPort int port) {
             return () -> "http://localhost:" + port;
         }
+        
 
+        // ==== Customize how a POST call is executed ====
+        @Bean
+        boolean customPostHandler(Map<String, HttpRequestHandler<HttpResponse<String>>> unirestHttpHandlers){
+
+            unirestHttpHandlers.put("post", context -> {
+                
+                // do your customization here
+                return null;
+            });
+
+            return true;
+        }
     }
 
 }
@@ -67,35 +80,5 @@ public class MySteps {
         assertThat(cucumberHttpContext.getHttpResponse().getBody()).contains("apples");
         //...
     }
-}
-```
-
-# Alter how the http call is performed
-
-The *unirestHttpHandlers* bean holds the request handlers.
-
-In case you want to change how the http call is made for a particular method type, inject the *unirestHttpHandlers* bean and replace the entries you want.
-
-A way of doing that (a little hacky) is to declare a dummy bean in your spring config, inject it via parameter, and modify it there.
-
-_Note_: The underlying library used to make the calls is Unirest and the current implementation does not allow for generic response types, so you will need to use it.
-
-Like so: 
-```java
-    
-    @Configuration
-    public static class SpringTestConfig {
-
-        @Bean
-        boolean customPostHandler(Map<String, HttpRequestHandler<HttpResponse<String>>> unirestHttpHandlers){
-
-            unirestHttpHandlers.put("post", context -> {
-                
-                // do your customization here
-                return null;
-            });
-
-            return true;
-        }
 }
 ```
