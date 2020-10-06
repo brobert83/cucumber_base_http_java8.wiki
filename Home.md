@@ -16,5 +16,14 @@ There is a small test project demonstrating how to use this library here https:/
 @Then("^the server responds with status code '(.*)'$")
 @Then("^the response body matches$")
 @Then("^the response body matches '(.*)'$")
+
+## Contents
+[]
+
+# General considerations
+
+- This main intention for this library is to be used in conjunction with Spring/Springboot
+- The mechanism used to create interoperability is Spring beans wiring
+- Currently only json response body is supported, anything else and the body assert will fail
 @Then("^the response has header '(.*)'='(.*)'$")
 ```
