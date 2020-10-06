@@ -20,9 +20,9 @@ There is a small test project demonstrating how to use this library here https:/
 ```
 
 ## Contents
-[Maven setup]
-[Examples](examples)
-[Interoperability]
+- [Setup](setup)
+- [Examples](examples)
+- [Interoperability](Interoperability)
 
 # General considerations
 
