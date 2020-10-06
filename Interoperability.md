@@ -3,6 +3,7 @@
 The code below shows:
 - how to tell the library what the base part of the url used to make the calls is
 - how the ObjectMapper used to perform assertions can be changed
+- how to change the POST handler
 
 ```java
 @ActiveProfiles("cucumber")
